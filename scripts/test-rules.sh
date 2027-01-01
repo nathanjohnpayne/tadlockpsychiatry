@@ -50,8 +50,10 @@ if ! command -v firebase >/dev/null 2>&1; then
 fi
 
 cmd="npx vitest run --config vitest.rules.config.ts"
+# The CLI runs this string with /bin/sh, so quote arguments the POSIX way
+# (`printf %q` can emit Bash-only $'...').
 for arg in "$@"; do
-  cmd+=" $(printf '%q' "$arg")"
+  cmd+=" '$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")'"
 done
 
 exec firebase emulators:exec --project demo-tadlockpsychiatry --only storage "$cmd"
