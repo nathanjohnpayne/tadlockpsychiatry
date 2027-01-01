@@ -52,8 +52,9 @@ fi
 cmd="npx vitest run --config vitest.rules.config.ts"
 # The CLI runs this string with /bin/sh, so quote arguments the POSIX way
 # (`printf %q` can emit Bash-only $'...').
+escaped_quote="'\\''"
 for arg in "$@"; do
-  cmd+=" '$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")'"
+  cmd+=" '${arg//\'/$escaped_quote}'"
 done
 
 exec firebase emulators:exec --project demo-tadlockpsychiatry --only storage "$cmd"
