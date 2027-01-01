@@ -13,7 +13,7 @@
     "pretest": "npm run build:protected",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:rules": "firebase emulators:exec --only storage --project demo-tadlockpsychiatry 'vitest run --config vitest.rules.config.ts'",
+    "test:rules": "scripts/test-rules.sh",
     "lint": "eslint . --ignore-pattern \"dist-protected/**\""
   },
   "dependencies": {

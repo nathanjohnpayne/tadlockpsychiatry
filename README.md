@@ -37,7 +37,7 @@ npm run dev      # Vite dev server (defaults to http://localhost:5173)
 npm run build && npm run preview   # production build served from dist/
 ```
 
-Storage security-rules tests run against the Firebase Storage emulator (needs the Firebase CLI and a Java runtime, e.g. `brew install openjdk@21`):
+Storage security-rules tests run against the Firebase Storage emulator (needs the Firebase CLI and Java 25 or newer, e.g. `brew install openjdk@25`):
 
 ```bash
 npm run test:rules
